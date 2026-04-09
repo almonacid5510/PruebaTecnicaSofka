@@ -1,0 +1,2 @@
+"Se utilizó el patrón Screenplay para mejorar la mantenibilidad".
+"Se usaron esperas implícitas de Serenity para manejar la carga de la página".
