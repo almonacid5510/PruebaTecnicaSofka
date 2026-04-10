@@ -10,4 +10,4 @@ import org.junit.runner.RunWith;
         glue = "com.opencart.automation.stepdefinitions",
         snippets = CucumberOptions.SnippetType.CAMELCASE
 )
-public class Runner {}
+public class RunnerIT {}
