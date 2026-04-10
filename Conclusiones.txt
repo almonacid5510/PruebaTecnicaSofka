@@ -1,2 +1,45 @@
-"Se utilizó el patrón Screenplay para mejorar la mantenibilidad".
-"Se usaron esperas implícitas de Serenity para manejar la carga de la página".
+================================================================
+  CONCLUSIONES Y HALLAZGOS - AUTOMATIZACIÓN E2E OPENCART
+  Candidato : Juan Almonacid
+  Empresa   : Sofka Technologies
+  Fecha     : Abril 2026
+================================================================
+ 
+ 
+HALLAZGOS TÉCNICOS
+------------------
+1. CERTIFICADO SSL NO CONFIABLE
+   El sitio http://opencart.abstracta.us/ presenta un certificado
+   SSL autofirmado que Chrome bloquea por defecto, mostrando la
+   pantalla de advertencia "Tu conexión no es privada".
+
+   Solución aplicada: se configuró el archivo serenity.conf con
+   "acceptInsecureCerts = true" y los argumentos de Chrome
+   "--ignore-certificate-errors" y "--allow-running-insecure-content"
+   para que el navegador omita la advertencia automáticamente
+   sin intervención manual.
+
+2. DUPLICIDAD DE EMAIL EN GUEST CHECKOUT
+   OpenCart valida que el email ingresado en el formulario de
+   invitado no haya sido usado previamente. En ejecuciones
+   repetidas esto causaba un error de validación que detenía el
+   flujo.
+
+   Solución aplicada: el email se genera dinámicamente usando
+   System.currentTimeMillis(), garantizando un valor único en
+   cada ejecución:
+   "juan.test" + System.currentTimeMillis() + "@mail.com"
+
+3. GENERACIÓN DEL REPORTE SERENITY
+   Al ejecutar las pruebas con "mvn test", el reporte HTML de
+   Serenity no se generaba porque el serenity-maven-plugin está
+   vinculado a la fase "post-integration-test", la cual no se
+   alcanza con ese comando.
+
+   Solución aplicada: se incorporó el maven-failsafe-plugin al
+   pom.xml y se configuró el Runner como "RunnerIT.java" siguiendo
+   la convención de nomenclatura de Failsafe. El comando correcto
+   de ejecución es "mvn verify", que recorre el ciclo completo
+   hasta generar el reporte.
+
+================================================================

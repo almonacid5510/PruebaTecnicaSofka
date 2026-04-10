@@ -47,8 +47,7 @@ public class CompraStepDefinitions {
 
     @Entonces("debería ver el mensaje de confirmación {string}")
     public void verificarConfirmacion(String mensajeEsperado) {
-        // 1. Forzamos una espera a que el título o un elemento de la página de éxito aparezca
-        // Esto evita que lea el texto de la página anterior
+
         theActorInTheSpotlight().attemptsTo(
                 WaitUntil.the(CheckoutPage.MENSAJE_CONFIRMACION, isVisible())
                         .forNoMoreThan(30).seconds()

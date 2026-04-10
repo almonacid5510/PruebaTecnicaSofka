@@ -41,5 +41,4 @@ public class CheckoutPage {
     // Mensaje de éxito final (Indispensable para la Question)
     public static final Target MENSAJE_CONFIRMACION = Target.the("Mensaje de confirmación")
             .locatedBy("#content h1");
-    // O también: //div[@id='content']/h1
 }

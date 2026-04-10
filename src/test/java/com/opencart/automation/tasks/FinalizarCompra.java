@@ -22,7 +22,6 @@ public class FinalizarCompra implements Task {
     public <T extends Actor> void performAs(T actor) {
         actor.attemptsTo(
                 // --- PASO 0: IR AL CHECKOUT ---
-                // Abrimos el mini-carrito arriba a la derecha
                 WaitUntil.the(CheckoutPage.BOTON_CARRITO_TOTAL, isVisible()).forNoMoreThan(10).seconds(),
                 Click.on(CheckoutPage.BOTON_CARRITO_TOTAL),
 
@@ -31,7 +30,6 @@ public class FinalizarCompra implements Task {
                 Click.on(CheckoutPage.LINK_CHECKOUT),
 
                 // --- PASO 1: OPCIONES DE CUENTA (INVITADO) ---
-                // Esperamos a que cargue la página de checkout y seleccionamos Guest
                 WaitUntil.the(CheckoutPage.RADIO_GUEST, isClickable()).forNoMoreThan(15).seconds(),
                 Click.on(CheckoutPage.RADIO_GUEST),
 
@@ -39,7 +37,6 @@ public class FinalizarCompra implements Task {
                 Click.on(CheckoutPage.BOTON_CONTINUE_STEP_1),
 
                 // --- PASO 2: DATOS DE FACTURACIÓN ---
-                // Esperamos a que el primer campo sea visible antes de escribir
                 WaitUntil.the(CheckoutPage.INPUT_FIRSTNAME, isVisible()).forNoMoreThan(10).seconds(),
                 Enter.theValue("Juan").into(CheckoutPage.INPUT_FIRSTNAME),
                 Enter.theValue("Almonacid").into(CheckoutPage.INPUT_LASTNAME),
@@ -52,7 +49,7 @@ public class FinalizarCompra implements Task {
                 // Selección de País
                 SelectFromOptions.byVisibleText("Colombia").from(CheckoutPage.SELECT_COUNTRY),
 
-                // ESPERA CRÍTICA: La región tarda en cargar vía AJAX tras elegir el país
+                // ESPERA CRÍTICA
                 WaitUntil.the(CheckoutPage.SELECT_ZONE, isClickable()).forNoMoreThan(10).seconds(),
                 SelectFromOptions.byVisibleText("Bogota D.C.").from(CheckoutPage.SELECT_ZONE),
 
